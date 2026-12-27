@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHARE LINK</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554}
+header{background:#155eef;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+main{max-width:600px;margin:25px auto;padding:18px}
+.card{background:white;padding:22px;border-radius:16px;box-shadow:0 4px 15px #0001}
+input,button{width:100%;padding:14px;margin-top:12px;border-radius:9px;font-size:16px}
+input{border:1px solid #ccd5e5}
+button{border:0;background:#155eef;color:white;font-weight:bold}
+button.secondary{background:#e8efff;color:#155eef}
+h2{margin-top:0}
+.platforms{display:flex;gap:10px;margin-top:15px}
+.platforms button{flex:1}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>SHARE LINK</h1>
+<p>Discover. Share. Connect.</p>
+</header>
+<main>
+<div class="card">
+<h2>Share a link</h2>
+<p>Share your favourite videos and content.</p>
+<input id="link" type="url" placeholder="Paste YouTube, Instagram or TikTok link">
+<button onclick="shareLink()">Share Link</button>
+<button class="secondary" onclick="copyLink()">Copy Link</button>
+</div>
+<div class="card" style="margin-top:20px">
+<h2>Explore links</h2>
+<input id="search" placeholder="Search shared links..." oninput="render()">
+<div id="links"></div>
+</div>
+</main>
+<footer>© 2026 SHARE LINK</footer>
+<script>
+let links=JSON.parse(localStorage.getItem("sharelinks")||"[]");
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("links").innerHTML=links.filter(x=>x.toLowerCase().includes(q)).map(x=>`<p><a href="${x}" target="_blank" rel="noopener">${x}</a></p>`).join("")||"<p>No links shared yet.</p>";
+}
+function shareLink(){
+let x=document.getElementById("link").value.trim();
+if(!/^https:\/\/(www\.)?(youtube\.com|youtu\.be|instagram\.com|tiktok\.com)\//i.test(x)){alert("Please enter a valid YouTube, Instagram or TikTok link.");return;}
+links.unshift(x);
+localStorage.setItem("sharelinks",JSON.stringify(links));
+document.getElementById("link").value="";
+render();
+}
+function copyLink(){
+let x=document.getElementById("link").value.trim();
+if(!x){alert("Paste a link first.");return;}
+navigator.clipboard.writeText(x).then(()=>alert("Link copied!")).catch(()=>alert("Copy not available."));
+}
+render();
+</script>
+</body>
+</html>
